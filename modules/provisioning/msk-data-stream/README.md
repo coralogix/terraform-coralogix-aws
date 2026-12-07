@@ -25,3 +25,7 @@ The module can run only on the following regions: eu-west-1, eu-north-1, ap-sout
 | subnet_cidr_blocks | CIDR for the vpc subnets that the module will create. In case that you set this variable you will also need to set a value to the `vpc_cidr_block` variable | `list[string]` | `["10.0.0.0/24", "10.0.1.0/24", "10.0.3.0/24"]` | |
 | msk_storage_volume_size | The size of the storage volume for the MSK brokers  | `number` | `1000` | |
 | instance_type | The instance type for the MSK brokers | `string` | `kafka.m5.large` | |
+
+## Tagging
+
+The module has no tags input. The resources it creates are tagged through the `default_tags` block of the AWS provider you pass in. Each network resource and the MSK cluster also carry a fixed `coralogix_resource` tag, and some also carry a `Name` tag. Resource tags win over provider `default_tags` when keys collide, so you cannot override those keys through `default_tags`.

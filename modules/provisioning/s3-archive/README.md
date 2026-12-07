@@ -30,6 +30,10 @@ The module can run only on the following regions eu-west-1,eu-north-1,ap-southea
 | metrics_kms_arn | The arn of your kms for the metrics bucket , Note: make sure that the kms is in the same region as your bucket | `string` | n/a | |
 | enforce_https | If true, add a bucket policy statement that denies all non-HTTPS requests (`aws:SecureTransport = false`) on the archive buckets | `bool` | true | |
 
+## Tagging
+
+The module has no tags input. The buckets are tagged through the `default_tags` block of the AWS provider you pass in. Each bucket also carries a fixed `aws-apn-id` tag set by the module. Resource tags win over provider `default_tags` when keys collide, so you cannot override `aws-apn-id` through `default_tags`.
+
 ## Outputs
 
 | Output name | Description | Type |

@@ -45,6 +45,8 @@ E.g.,
 }
 ```
 
+## Tagging
+This module has no tags input. The IAM role it creates is tagged only through the `default_tags` block of the AWS provider you pass in.
 
 <!-- BEGIN_TF_DOCS -->
 ## Inputs

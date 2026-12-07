@@ -33,6 +33,23 @@ Send aws events to your coralogix account - [eventbridge](https://github.com/cor
 ### s3-archive
 Create s3 archives for coralogix logs and metrics - [s3-archive](https://github.com/coralogix/terraform-coralogix-aws/tree/master/examples/s3-archive)
 
+## Tags
+
+The modules assume you manage tags with the `default_tags` block of the AWS provider you pass in. Provider `default_tags` apply to every taggable resource in every module, so set organization-wide tags there. Some modules also take a tags input, in one of two shapes:
+
+| Convention | Modules |
+|------------|---------|
+| Optional `tags` map | coralogix-aws-shipper, ecs-ec2, ecs-ec2-windows, ecs-ec2-tail-sampling, resource-metadata, resource-metadata-sqs |
+| `user_supplied_tags` plus `override_default_tags` | firehose-logs, firehose-metrics |
+| No tags input, provider `default_tags` only | cloudwatch-metrics-iam-role, eventbridge, lambda-manager, lambda-secretLayer, provisioning/msk-data-stream, provisioning/s3-archive |
+
+- A `tags` input does not always reach every resource. In coralogix-aws-shipper, resource-metadata, and resource-metadata-sqs it covers the main resources only, such as the Lambda functions and SNS topic. Each module's README lists what it covers.
+- In the firehose modules, `override_default_tags` controls the module's own tags (`terraform-module`, `terraform-module-version`, `managed-by`, `custom_endpoint`). It does not affect provider `default_tags`.
+- Tags set on a resource win over provider `default_tags` when keys collide. Because of this, two modules set tags you cannot override through `default_tags`. provisioning/s3-archive sets `aws-apn-id` on its S3 buckets. provisioning/msk-data-stream sets `coralogix_resource`, and on some resources `Name`.
+- eventbridge defines `terraform-module`, `terraform-module-version`, and `managed-by` tags in its locals, but does not currently apply them to any resource.
+- lambda-secretLayer creates only a Lambda layer version, which AWS cannot tag.
+- lambda-manager tags the log groups it manages at runtime. See its README for how that interacts with log groups you manage in Terraform.
+
 ## Authors
 
 Module is maintained by [Coralogix](https://github.com/coralogix).

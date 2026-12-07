@@ -650,6 +650,12 @@ When `create_sqs_queue_policy = false`, include this permission in your SQS queu
 
 **Note**: This only applies to S3-based integrations (S3, CloudTrail, VpcFlow, CloudFront, S3Csv) when using SQS.
 
+## Tagging
+
+The optional `tags` map is applied to the Lambda function (including its IAM role and log group) and to the failure-notification SNS topic, merged with the module's own `Provider` and `License` tags, which win if a key collides. Other resources the module creates, such as SQS queues, secrets, and EventBridge rules, do not receive `tags`.
+
+To tag everything the module creates, use the `default_tags` block of the AWS provider. Tags set on a resource win over `default_tags` when keys collide.
+
 ## Outputs
 
 | Name | Description |
