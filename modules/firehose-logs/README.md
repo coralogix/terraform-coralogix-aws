@@ -87,9 +87,9 @@ The Coralogix region variable accepts one of the following regions:
 It is possible to pass a custom Coralogix domain by using the `custom_domain` variable.
 
 ## Tagging
-This module uses `user_supplied_tags` and `override_default_tags` instead of a `tags` input. `user_supplied_tags` is applied to every taggable resource the module creates. With `override_default_tags = false` (the default), the module also adds its own `terraform-module`, `terraform-module-version`, `managed-by`, and `custom_endpoint` tags, which win if a key collides with yours. With `override_default_tags = true`, only `user_supplied_tags` is applied.
+This module uses `user_supplied_tags` and `override_default_tags` instead of a `tags` input. `user_supplied_tags` is applied to every taggable resource the module creates. With `override_default_tags = false` (the default), the module also adds its own `terraform-module`, `terraform-module-version`, `managed-by`, and `custom_endpoint` tags, which win if a key collides with yours. With `override_default_tags = true`, those four tags are dropped and `user_supplied_tags` is applied on its own, with two exceptions that hold either way: the backup bucket the module creates is always tagged `Name` with the bucket name, and the delivery stream is always tagged `LogDeliveryEnabled = "true"`. Those values win over a matching key in `user_supplied_tags`.
 
-`override_default_tags` refers to the module's own tags, not the AWS provider's `default_tags`. Provider `default_tags` still apply to every resource, and resource tags win over them when keys collide.
+`override_default_tags` refers to the module's own tags, not the AWS provider's `default_tags`. Provider `default_tags` still apply to every taggable resource, and resource tags win over them when keys collide.
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements

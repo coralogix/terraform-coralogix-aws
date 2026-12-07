@@ -162,7 +162,7 @@ Get the ARN from the telemetry-shippers stack: `terraform -chdir=path/to/telemet
 
 ## Tagging
 
-The optional `tags` map is applied to the log group, IAM roles, task definition, and ECS service the module creates, together with `ecs:taskDefinition:createdFrom = terraform`. Your `tags` win if a key collides. Tags from the AWS provider's `default_tags` block also apply, and resource tags win over them when keys collide.
+The optional `tags` map is applied to the log group, IAM roles, task definition, and ECS service the module creates. The log group and IAM roles also get `ecs:taskDefinition:createdFrom = terraform`; the task definition and service get a `Name` tag instead. Your `tags` win if a key collides with either. Tags from the AWS provider's `default_tags` block also apply, and resource tags win over them when keys collide.
 
 ## Notes
 

@@ -48,14 +48,14 @@ Manage the application which retrieves `meta data` from your aws account and sen
 | <a name="input_architecture"></a> [architecture](#input\_architecture) | Lambda function architecture | `string` | `x86_64` | no |
 | <a name="input_notification_email"></a> [notification_email](#input\_notification\_email) | Failure notification email address | `string` | `null` | no |
 | <a name="input_sns_kms_key_arn"></a> [sns\_kms\_key\_arn](#input\_sns\_kms\_key\_arn) | Optional KMS key ARN (not an alias) to encrypt the Lambda failure-notification SNS topic. Leave null for no encryption. The key policy must allow `sns.amazonaws.com` and the Lambda execution role to use `kms:Decrypt` and `kms:GenerateDataKey*`. | `string` | `null` | no |
-| <a name="input_tags"></a> [tags](#input\_tags) | A map of tags to add to all resources | `map(string)` | `{}` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Tags for the Lambda function, its IAM role and log group, the failure SNS topic, and the secret access policy. The module's `Provider` and `License` tags win on collision. See [Tagging](#tagging). | `map(string)` | `{}` | no |
 | <a name="input_cloudwatch_logs_retention_in_days"></a> [cloudwatch\_logs\_retention\_in\_days](#input\_cloudwatch\_logs\_retention\_in\_days) | Retention time of the Cloudwatch log group in which the logs of the lambda function are written to | `number` | `null` | no |
 
 ### Note:
 You should use the `custom_s3_bucket` variable only when you need to deploy the integration in aws region that coralogix doesn't have a public bucket in (i.e for GovCloud), when using this variable you will need to create a bucket in the region that you want to run the integration in, and pass this bucket name as `custom_s3_bucket`. The module will download the integration file to your local workspace, and then upload these files to the `custom_s3_bucket`, and remove the file from your local workspace.
 
 ## Tagging
-The optional `tags` map is applied to the Lambda function (including its IAM role and log group), the failure-notification SNS topic, and the secret access policy, merged with the module's own `Provider` and `License` tags, which win if a key collides. Other resources, such as the EventBridge schedule and the Secrets Manager secret, do not receive `tags`.
+The optional `tags` map is applied to the Lambda function (including its IAM role and log group), the failure-notification SNS topic, and the secret access policy, merged with the module's own `Provider` and `License` tags, which win if a key collides. Other resources, such as the EventBridge schedule and the Secrets Manager secret, do not receive `tags`, so the input does not reach every resource the module creates.
 
 To tag everything the module creates, use the `default_tags` block of the AWS provider. Tags set on a resource win over `default_tags` when keys collide.
 

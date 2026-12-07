@@ -214,7 +214,7 @@ You can control health checks using:
 
 ## Tagging
 
-The optional `tags` map is applied to every IAM role, task definition, and ECS service the module creates, together with `ecs:taskDefinition:createdFrom = terraform`. Your `tags` win if a key collides. Tags from the AWS provider's `default_tags` block also apply, and resource tags win over them when keys collide.
+The optional `tags` map is applied to every IAM role, task definition, and ECS service the module creates. The IAM roles also get `ecs:taskDefinition:createdFrom = terraform`; task definitions and services get a `Name` tag instead. Your `tags` win if a key collides with either. Tags from the AWS provider's `default_tags` block also apply, and resource tags win over them when keys collide.
 
 ## Outputs
 

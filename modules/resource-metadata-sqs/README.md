@@ -86,7 +86,7 @@ It's recommended to use this module for:
 | <a name="input_architecture"></a> [architecture](#input\_architecture) | Lambda function architecture | `string` | `x86_64` | no |
 | <a name="input_notification_email"></a> [notification_email](#input\_notification\_email) | Failure notification email address | `string` | `null` | no |
 | <a name="input_sns_kms_key_arn"></a> [sns\_kms\_key\_arn](#input\_sns\_kms\_key\_arn) | Optional KMS key ARN (not an alias) to encrypt the Lambda failure-notification SNS topic. Leave null for no encryption. The key policy must allow `sns.amazonaws.com` and the Lambda execution role to use `kms:Decrypt` and `kms:GenerateDataKey*`. | `string` | `null` | no |
-| <a name="input_tags"></a> [tags](#input\_tags) | A map of tags to add to all resources | `map(string)` | `{}` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Tags for the metadata SQS queue, the collector and generator Lambda functions with their IAM roles and log groups, the generator's SQS event source mapping, and the failure SNS topic. The module's `Provider` and `License` tags win on collision. See [Tagging](#tagging). | `map(string)` | `{}` | no |
 | <a name="input_cloudwatch_logs_retention_in_days"></a> [cloudwatch\_logs\_retention\_in\_days](#input\_cloudwatch\_logs\_retention\_in\_days) | Retention time of the Cloudwatch log group in which the logs of the lambda function are written to | `number` | `null` | no |
 
 ### Security Parameters
@@ -106,7 +106,7 @@ It's recommended to use this module for:
 
 ## Tagging
 
-The optional `tags` map is applied to the metadata SQS queue, the collector and generator Lambda functions (including their IAM roles and log groups), and the failure-notification SNS topic, merged with the module's own `Provider` and `License` tags, which win if a key collides. Other resources, such as the EventBridge rules, the Secrets Manager secret, and the CloudTrail trail and bucket, do not receive `tags`.
+The optional `tags` map is applied to the metadata SQS queue, the collector and generator Lambda functions (including their IAM roles and log groups), the generator's SQS event source mapping, and the failure-notification SNS topic, merged with the module's own `Provider` and `License` tags, which win if a key collides. Other resources, such as the EventBridge rules, the Secrets Manager secret, and the CloudTrail trail and bucket, do not receive `tags`.
 
 To tag everything the module creates, use the `default_tags` block of the AWS provider. Tags set on a resource win over `default_tags` when keys collide.
 

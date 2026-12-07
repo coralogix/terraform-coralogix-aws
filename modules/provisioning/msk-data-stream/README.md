@@ -28,4 +28,4 @@ The module can run only on the following regions: eu-west-1, eu-north-1, ap-sout
 
 ## Tagging
 
-The module has no tags input. The resources it creates are tagged through the `default_tags` block of the AWS provider you pass in. Each network resource and the MSK cluster also carry a fixed `coralogix_resource` tag, and some also carry a `Name` tag. Resource tags win over provider `default_tags` when keys collide, so you cannot override those keys through `default_tags`.
+The module has no tags input. The resources it creates are tagged through the `default_tags` block of the AWS provider you pass in. Each taggable network resource and the MSK cluster also carry a fixed `coralogix_resource` tag, and some also carry a `Name` tag. Resource tags win over provider `default_tags` when keys collide, so you cannot override those keys through `default_tags`.

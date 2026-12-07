@@ -27,7 +27,7 @@ The function tags every log group it manages. If you also manage those log group
 
 ## Tagging
 
-This module has no tags input. The Lambda function, its IAM role, the SNS topic, and the EventBridge rule are tagged only through the `default_tags` block of the AWS provider you pass in. The runtime tags the function puts on the log groups it manages are separate; see [How it works](#how-it-works).
+This module has no tags input. The Lambda function, its IAM role and log group, the SNS topic, and the EventBridge rule are tagged only through the `default_tags` block of the AWS provider you pass in. The runtime tags the function puts on the log groups it manages are separate; see [How it works](#how-it-works).
 
 ## Requirements
 
