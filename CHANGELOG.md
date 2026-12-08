@@ -1,5 +1,11 @@
 # Changelog
 
+## v4.19.0
+
+#### **lambda-manager, eventbridge, cloudwatch-metrics-iam-role, provisioning/s3-archive, provisioning/msk-data-stream**
+### 💡 Enhancements 💡
+- Add an optional `tags` map (default `{}`) for AWS resources created by these modules. Archive buckets retain their `aws-apn-id`, and MSK resources retain their module-defined `coralogix_resource` and generated `Name` tags.
+
 ## v4.18.2
 
 #### **firehose-metrics**
