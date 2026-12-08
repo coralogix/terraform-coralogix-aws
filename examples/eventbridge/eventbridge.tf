@@ -3,6 +3,7 @@ provider "aws" {
 
 module "eventbridge_coralogix" {
   source             = "github.com/coralogix/terraform-coralogix-aws//modules/eventbridge"
+  tags               = { CostCenter = "observability" }
   eventbridge_stream = var.coralogix_eventbridge_stream_name
   sources            = var.eventbridge_sources
   role_name          = var.eventbridge_role_name

@@ -16,12 +16,7 @@ module "locals" {
 }
 
 locals {
-  endpoint_url = var.coralogix_region == "Custom" ? "https://ingress.${var.custom_url}/aws/event-bridge" : "https://ingress.${lookup(module.locals.coralogix_domains, var.coralogix_region, "eu1.coralogix.com")}/aws/event-bridge"
-  tags = {
-    terraform-module         = "eventbridge-to-coralogix"
-    terraform-module-version = "v0.0.4"
-    managed-by               = "coralogix-terraform"
-  }
+  endpoint_url     = var.coralogix_region == "Custom" ? "https://ingress.${var.custom_url}/aws/event-bridge" : "https://ingress.${lookup(module.locals.coralogix_domains, var.coralogix_region, "eu1.coralogix.com")}/aws/event-bridge"
   application_name = var.application_name == null ? "coralogix-${var.eventbridge_stream}" : var.application_name
 }
 
@@ -29,6 +24,7 @@ data "aws_caller_identity" "current_identity" {}
 data "aws_region" "current_region" {}
 
 resource "aws_iam_policy" "eventbridge_policy" {
+  tags = var.tags
   name = var.policy_name
   policy = jsonencode({
     Version = "2012-10-17"
@@ -45,6 +41,7 @@ resource "aws_iam_policy" "eventbridge_policy" {
 }
 
 resource "aws_iam_role" "eventbridge_role" {
+  tags = var.tags
   name = var.role_name
 
   assume_role_policy = jsonencode({
@@ -107,6 +104,7 @@ resource "aws_cloudwatch_event_target" "my_event_target" {
 // Creating Rule for classify the events we want to get
 
 resource "aws_cloudwatch_event_rule" "eventbridge_rule" {
+  tags           = var.tags
   name           = "eventbridge_rule"
   description    = "Capture the main events"
   event_bus_name = var.eventbridge_stream

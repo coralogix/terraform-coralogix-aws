@@ -55,3 +55,9 @@ variable "detail_type" {
   type        = list(string)
   default     = null
 }
+
+variable "tags" {
+  description = "Additional AWS tags for resources created by this module that support tagging."
+  type        = map(string)
+  default     = {}
+}

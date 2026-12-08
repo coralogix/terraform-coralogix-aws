@@ -14,6 +14,7 @@ provider "aws" {
 
 module "eventbridge" {
   source = "../../modules/eventbridge"
+  tags   = { CostCenter = "observability" }
 
   eventbridge_stream = "eventbridge_stream_test"
   sources            = ["aws.autoscaling"]

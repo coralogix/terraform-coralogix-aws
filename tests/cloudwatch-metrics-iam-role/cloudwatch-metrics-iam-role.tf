@@ -15,6 +15,9 @@ terraform {
 
 provider "aws" {
   region = "us-west-2"
+  default_tags {
+    tags = { Environment = "test", CostCenter = "shared" }
+  }
 }
 
 resource "random_id" "this" {
@@ -23,6 +26,7 @@ resource "random_id" "this" {
 
 module "coralogix_role" {
   source = "../../modules/cloudwatch-metrics-iam-role"
+  tags   = { CostCenter = "observability" }
 
   coralogix_company_id = "01234567890"
   coralogix_region     = "US2"

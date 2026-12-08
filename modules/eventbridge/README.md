@@ -77,6 +77,7 @@ The coralogix region variable accepts one of the following regions:
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
+| `tags` | Additional AWS tags for resources created by this module that support tagging. | `map(string)` | `{}` | no |
 | <a name="input_application_name"></a> [application\_name](#input\_application\_name) | Coralogix application name | `string` | n/a | yes |
 | <a name="input_coralogix_region"></a> [coralogix\_region](#input\_coralogix\_region) | Coralogix account region. Accepted values: `EU1`, `EU2`, `AP1`, `AP2`, `AP3`, `US1`, `US2`, `US3`, `Custom` | `string` | n/a | yes |
 | <a name="input_custom_url"></a> [custom_url](#input\_custom\_url) | Custom coralogix url | `string` | `null` | no |
@@ -93,7 +94,8 @@ No outputs.
 
 
 ## Tagging
-This module has no tags input. The resources it creates are tagged only through the `default_tags` block of the AWS provider you pass in. The module defines `terraform-module`, `terraform-module-version`, and `managed-by` tags in its locals, but does not currently apply them to any resource.
+
+Pass `tags` to tag the EventBridge rule and its IAM role and managed policy.
 
 ## Events Sources
 ### EC2

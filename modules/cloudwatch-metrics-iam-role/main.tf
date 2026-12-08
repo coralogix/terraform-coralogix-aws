@@ -116,6 +116,7 @@ locals {
 }
 
 resource "aws_iam_role" "this" {
+  tags               = var.tags
   name               = var.role_name
   description        = "AWS IAM Role to allow Coralogix to collect metrics"
   assume_role_policy = local.assume_role_policy

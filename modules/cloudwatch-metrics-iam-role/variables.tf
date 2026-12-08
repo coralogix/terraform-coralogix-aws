@@ -40,3 +40,9 @@ variable "role_name" {
     error_message = "role_name must be at most 64 characters and may only contain alphanumeric characters and the symbols +, =, ,, ., @, _, -."
   }
 }
+
+variable "tags" {
+  description = "Additional AWS tags for resources created by this module that support tagging."
+  type        = map(string)
+  default     = {}
+}

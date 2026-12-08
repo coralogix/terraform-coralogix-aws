@@ -22,6 +22,7 @@ variable "external_id_secret" {}
 
 module "coralogix_role" {
   source = "../../modules/cloudwatch-metrics-iam-role"
+  tags   = { CostCenter = "observability" }
 
   coralogix_company_id = var.coralogix_company_id
   coralogix_region     = var.coralogix_region

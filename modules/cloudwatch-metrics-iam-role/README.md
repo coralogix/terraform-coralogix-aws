@@ -46,13 +46,15 @@ E.g.,
 ```
 
 ## Tagging
-This module has no tags input. The IAM role it creates is tagged only through the `default_tags` block of the AWS provider you pass in.
+
+Pass `tags` to tag the IAM role used to collect CloudWatch metrics.
 
 <!-- BEGIN_TF_DOCS -->
 ## Inputs
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
+| `tags` | Additional AWS tags for resources created by this module that support tagging. | `map(string)` | `{}` | no |
 | <a name="input_coralogix_company_id"></a> [coralogix\_company\_id](#input\_coralogix\_company\_id) | Coralogix company ID, used for security validation. Found in Settings > Send Your Data > Company ID | `string` | n/a | yes |
 | <a name="input_coralogix_region"></a> [coralogix\_region](#input\_coralogix\_region) | Location of Coralogix account. | `string` | `"US2"` | no |
 | <a name="input_external_id_secret"></a> [external\_id\_secret](#input\_external\_id\_secret) | ExternalIdSecret for sts:AssumeRole. Use a random value. | `string` | n/a | yes |
