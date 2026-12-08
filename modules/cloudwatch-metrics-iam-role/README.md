@@ -54,11 +54,11 @@ Pass `tags` to tag the IAM role used to collect CloudWatch metrics.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| `tags` | Additional AWS tags for resources created by this module that support tagging. | `map(string)` | `{}` | no |
 | <a name="input_coralogix_company_id"></a> [coralogix\_company\_id](#input\_coralogix\_company\_id) | Coralogix company ID, used for security validation. Found in Settings > Send Your Data > Company ID | `string` | n/a | yes |
 | <a name="input_coralogix_region"></a> [coralogix\_region](#input\_coralogix\_region) | Location of Coralogix account. | `string` | `"US2"` | no |
 | <a name="input_external_id_secret"></a> [external\_id\_secret](#input\_external\_id\_secret) | ExternalIdSecret for sts:AssumeRole. Use a random value. | `string` | n/a | yes |
 | <a name="input_role_name"></a> [role\_name](#input\_role\_name) | The name of the AWS IAM Role that will be created. Must be at most 64 characters and may only contain alphanumeric characters and the symbols +, =, ,, ., @, \_, -. | `string` | `"coralogix-aws-metrics-integration-role"` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Additional AWS tags for resources created by this module that support tagging. | `map(string)` | `{}` | no |
 
 ## Outputs
 

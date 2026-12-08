@@ -71,6 +71,7 @@ Pass the optional `tags` map (`map(string)`, default `{}`) to tag the manager's 
 | timeout | The maximum time in seconds the function may be allowed to run. Default value is the minimum recommended setting please consult coralogix support before changing. | 900 |  |
 | notification_email | Failure notification email address | | |
 | sns_kms_key_arn | Optional KMS key ARN (not an alias) to encrypt the Lambda failure-notification SNS topic. Leave null for no encryption. The key policy must allow `sns.amazonaws.com` and the Lambda execution role to use `kms:Decrypt` and `kms:GenerateDataKey*`. | | |
+| <a name="input_tags"></a> [tags](#input\_tags) | Additional AWS tags for resources created by this module that support tagging. Runtime tags on monitored log groups are managed separately. | `{}` | no |
 
 > [!Note]
 > If the destination is a Lambda function, the code will identify log groups that match the specified `regex_pattern` and configure them as triggers for the destination Lambda. Each matching log group is also granted the necessary permission to invoke the Lambda.

@@ -54,16 +54,23 @@ jobs:
   
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_wrapper: false
 
       - name: Terraform native tests
         env:
           PACKAGE: ${{ matrix.package }}
         run: |
+          set -o pipefail
           for tests in "modules/$PACKAGE/tests" "modules/$PACKAGE"/*/tests; do
             [ -d "$tests" ] || continue
             dir=$(dirname "$tests")
             terraform -chdir="$dir" init -backend=false
-            terraform -chdir="$dir" test
+            if [[ "$dir" == modules/lambda-manager ]]; then
+              terraform -chdir="$dir" test -json -verbose | python3 "$tests/compare_tag_plans.py"
+            else
+              terraform -chdir="$dir" test
+            fi
           done
           
       - name: Check for missing test directories
@@ -87,7 +94,10 @@ jobs:
             [ -f "$vars" ] || continue
             module=$(basename "$(dirname "$vars")")
             fixture="tests/$PACKAGE/$module.tf"
-            test -f "$fixture"
+            if [[ ! -f "$fixture" ]]; then
+              echo "Missing fixture: $fixture" >&2
+              exit 1
+            fi
             missing=$(bash tests/test_variables_script.sh "$vars" "$fixture")
             if [[ -n "$missing" ]]; then
               echo "Missing required variables in $fixture: $missing"

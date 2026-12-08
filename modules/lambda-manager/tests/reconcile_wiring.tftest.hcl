@@ -17,6 +17,15 @@ variables {
   destination_arn = "arn:aws:lambda:us-east-1:123456789012:function:cx-shipper"
 }
 
+run "lambda_without_tags" {
+  command = plan
+
+  variables {
+    destination_type   = "lambda"
+    notification_email = "alerts@example.com"
+  }
+}
+
 run "lambda_destination_wiring" {
   command = plan
 
@@ -24,6 +33,11 @@ run "lambda_destination_wiring" {
     destination_type   = "lambda"
     tags               = { CostCenter = "observability" }
     notification_email = "alerts@example.com"
+  }
+
+  assert {
+    condition     = one(aws_sns_topic_subscription.this[*].endpoint) == var.notification_email
+    error_message = "The failure subscription must use the notification email."
   }
 
   assert {

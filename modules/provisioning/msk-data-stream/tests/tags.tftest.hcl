@@ -1,3 +1,4 @@
+# Local runs of the tags suites require Terraform >= 1.8 for override_during.
 mock_provider "aws" {
   mock_data "aws_availability_zones" {
     defaults = { names = ["eu-west-1a", "eu-west-1b", "eu-west-1c"] }

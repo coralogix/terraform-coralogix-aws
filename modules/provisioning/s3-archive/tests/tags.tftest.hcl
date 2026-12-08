@@ -1,3 +1,4 @@
+# Local runs of the tags suites require Terraform >= 1.8 for override_during.
 mock_provider "aws" {
   mock_data "aws_region" {
     defaults = { id = "eu-west-1" }

@@ -77,7 +77,6 @@ The coralogix region variable accepts one of the following regions:
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| `tags` | Additional AWS tags for resources created by this module that support tagging. | `map(string)` | `{}` | no |
 | <a name="input_application_name"></a> [application\_name](#input\_application\_name) | Coralogix application name | `string` | n/a | yes |
 | <a name="input_coralogix_region"></a> [coralogix\_region](#input\_coralogix\_region) | Coralogix account region. Accepted values: `EU1`, `EU2`, `AP1`, `AP2`, `AP3`, `US1`, `US2`, `US3`, `Custom` | `string` | n/a | yes |
 | <a name="input_custom_url"></a> [custom_url](#input\_custom\_url) | Custom coralogix url | `string` | `null` | no |
@@ -87,6 +86,7 @@ The coralogix region variable accepts one of the following regions:
 | <a name="input_sources"></a> [sources](#input\_sources) | The services for which we will send events | `list(any)` | <pre>[<br>  "aws.ec2",<br>  "aws.autoscaling",<br>  "aws.cloudwatch",<br>  "aws.events",<br>  "aws.health",<br>  "aws.rds"<br>]</pre> | no |
 | <a name="input_policy_name"></a> [policy_name](#input\_custom\_url) | Custom aws_iam_policy | `string` | `EventBridge_policy` | no |
 | <a name="input_detail_type"></a> [detail_type](#input\_detail\_type) | AWS eventbridge detail type for the rule to filter by | `list(string)` | `null` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Additional AWS tags for resources created by this module that support tagging. | `map(string)` | `{}` | no |
 
 ## Outputs
 
