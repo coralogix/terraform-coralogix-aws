@@ -71,6 +71,7 @@ module "lambda" {
   description            = "Send CloudWatch logs to Coralogix."
   handler                = "lambda_function.lambda_handler"
   runtime                = "python3.14"
+  tags                   = var.tags
   architectures          = [var.architecture]
   memory_size            = var.memory_size
   timeout                = var.timeout
@@ -108,6 +109,7 @@ module "lambda" {
 }
 
 resource "aws_cloudwatch_event_rule" "EventBridgeRule" {
+  tags = var.tags
   name = format("serverlessrepo-Coralogix--LambdaFunctionEventBridge-${random_string.this.result}")
   event_pattern = jsonencode({
     source      = ["aws.logs"],
@@ -133,6 +135,7 @@ resource "aws_cloudwatch_event_target" "EventBridgeRuleTarget" {
 }
 
 resource "aws_sns_topic" "this" {
+  tags              = var.tags
   name_prefix       = "serverlessrepo-Coralogix-Lambda-Man-LambdaFunction-${random_string.this.result}-Failure"
   display_name      = "serverlessrepo-Coralogix-Lambda-Man-LambdaFunction-${random_string.this.result}-Failure"
   kms_master_key_id = var.sns_kms_key_arn

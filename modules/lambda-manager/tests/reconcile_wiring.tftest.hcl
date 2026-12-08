@@ -21,7 +21,14 @@ run "lambda_destination_wiring" {
   command = plan
 
   variables {
-    destination_type = "lambda"
+    destination_type   = "lambda"
+    tags               = { CostCenter = "observability" }
+    notification_email = "alerts@example.com"
+  }
+
+  assert {
+    condition     = aws_sns_topic.this.tags == var.tags && aws_cloudwatch_event_rule.EventBridgeRule.tags == var.tags
+    error_message = "The failure topic and event rule must receive the caller tags."
   }
 
   assert {
@@ -73,6 +80,11 @@ run "firehose_destination_wiring" {
     destination_type = "firehose"
     destination_arn  = "arn:aws:firehose:us-east-1:123456789012:deliverystream/cx-logs"
     destination_role = "arn:aws:iam::123456789012:role/cx-firehose"
+  }
+
+  assert {
+    condition     = aws_sns_topic.this.tags == var.tags && aws_cloudwatch_event_rule.EventBridgeRule.tags == var.tags
+    error_message = "The failure topic and event rule must receive the caller tags."
   }
 
   assert {

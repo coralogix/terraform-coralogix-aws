@@ -111,3 +111,9 @@ variable "aws_api_requests_limit" {
   type        = number
   default     = 10
 }
+
+variable "tags" {
+  description = "Additional AWS tags for resources created by this module that support tagging. Runtime tags on monitored log groups are managed separately."
+  type        = map(string)
+  default     = {}
+}

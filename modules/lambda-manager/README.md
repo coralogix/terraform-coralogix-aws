@@ -27,7 +27,7 @@ The function tags every log group it manages. If you also manage those log group
 
 ## Tagging
 
-This module has no tags input. The Lambda function, its IAM role and log group, the SNS topic, and the EventBridge rule are tagged only through the `default_tags` block of the AWS provider you pass in. The runtime tags the function puts on the log groups it manages are separate; see [How it works](#how-it-works).
+Pass the optional `tags` map (`map(string)`, default `{}`) to tag the manager's Lambda function, its log group and IAM role, the failure SNS topic, and the EventBridge rule. The function uses its own runtime tag to track monitored log groups. Changing `tags` alone does not trigger reconciliation. See [How it works](#how-it-works) for drift handling.
 
 ## Requirements
 
