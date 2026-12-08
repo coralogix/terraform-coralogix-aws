@@ -31,7 +31,7 @@ run "govcloud_unpinned_deploys_the_default_release_from_the_distribution_bucket"
   }
   override_data {
     target = data.aws_region.this
-    values = { id = "us-gov-east-1" }
+    values = { region = "us-gov-east-1" }
   }
 
   assert {
@@ -54,7 +54,7 @@ run "govcloud_pin_from_1_4_23_is_accepted" {
   }
   override_data {
     target = data.aws_region.this
-    values = { id = "us-gov-west-1" }
+    values = { region = "us-gov-west-1" }
   }
 
   assert {
@@ -116,7 +116,7 @@ run "commercial_is_unchanged" {
   }
   override_data {
     target = data.aws_region.this
-    values = { id = "eu-west-1" }
+    values = { region = "eu-west-1" }
   }
 
   assert {

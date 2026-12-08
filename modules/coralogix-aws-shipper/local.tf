@@ -37,7 +37,7 @@ locals {
   artifact_source_bucket      = local.artifact_source_is_govcloud ? "coralogix-public-artifacts-us-gov-west-1" : "coralogix-serverless-repo-ap-east-1"
 
   # Where the Lambda loads its code from when custom_s3_bucket is not set.
-  default_code_bucket = local.artifact_source_is_govcloud ? "coralogix-public-artifacts-${data.aws_region.this.id}" : "coralogix-serverless-repo-${data.aws_region.this.id}"
+  default_code_bucket = local.artifact_source_is_govcloud ? "coralogix-public-artifacts-${data.aws_region.this.region}" : "coralogix-serverless-repo-${data.aws_region.this.region}"
 
   # Empty string rather than null on a bucket without versioning, which aws_lambda_function
   # rejects, so normalise it back to null: the Lambda then tracks bucket and key alone,

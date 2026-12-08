@@ -12,7 +12,7 @@ mock_provider "aws" {
 
   mock_data "aws_region" {
     defaults = {
-      id = "eu-west-1"
+      region = "eu-west-1"
     }
   }
 

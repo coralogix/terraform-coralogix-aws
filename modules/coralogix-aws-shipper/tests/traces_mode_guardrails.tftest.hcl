@@ -30,7 +30,7 @@ mock_provider "aws" {
   # by the provider's ARN validation before the precondition is reported.
   mock_data "aws_region" {
     defaults = {
-      id = "eu-west-1"
+      region = "eu-west-1"
     }
   }
 

@@ -1,4 +1,5 @@
 resource "aws_s3_bucket_notification" "topic_notification" {
+  region     = var.region
   depends_on = [module.lambda]
   count      = !local.is_traces && local.sns_enable == true && (var.integration_type == "S3" || var.integration_type == "CloudTrail") && var.s3_notification != false ? 1 : 0
   bucket     = one(values(data.aws_s3_bucket.this)).bucket
@@ -11,6 +12,7 @@ resource "aws_s3_bucket_notification" "topic_notification" {
 }
 
 resource "aws_sns_topic" "this" {
+  region            = var.region
   for_each          = var.notification_email == null ? {} : var.integration_info != null ? var.integration_info : local.integration_info
   name_prefix       = each.value.lambda_name == null ? "${module.locals[each.key].function_name}-Failure" : "${each.value.lambda_name}-Failure"
   display_name      = each.value.lambda_name == null ? "${module.locals[each.key].function_name}-Failure" : "${each.value.lambda_name}-Failure"
@@ -19,6 +21,7 @@ resource "aws_sns_topic" "this" {
 }
 
 resource "aws_sns_topic_subscription" "lambda_sns_subscription" {
+  region              = var.region
   count               = !local.is_traces && local.sns_enable ? 1 : 0
   depends_on          = [module.lambda]
   topic_arn           = data.aws_sns_topic.sns_topic[count.index].arn

@@ -1,3 +1,10 @@
+# AWS configuration
+variable "region" {
+  description = "AWS Region where the shipper resources are created and where the resources it reads (log groups, buckets, topics, queues, streams) live. Defaults to the Region of the AWS provider configuration. Requires AWS provider v6 or later."
+  type        = string
+  default     = null
+}
+
 # Coralogix configuration
 variable "coralogix_region" {
   description = "The Coralogix location region, possible options are [EU1, EU2, AP1, AP2, AP3, US1, US2, US3]"

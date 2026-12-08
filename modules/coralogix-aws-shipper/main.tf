@@ -56,7 +56,7 @@ resource "null_resource" "s3_bucket_copy" {
       %{else~}
       curl -fsS -o "$staging/${local.artifact_key}" "https://${local.artifact_source_bucket}.s3.${local.artifact_source_region}.amazonaws.com/${local.artifact_key}"
       %{endif~}
-      aws s3 cp "$staging/${local.artifact_key}" "s3://${var.custom_s3_bucket}/${local.artifact_key}"
+      aws s3 cp "$staging/${local.artifact_key}" "s3://${var.custom_s3_bucket}/${local.artifact_key}"%{if var.region != null} --region "${var.region}"%{endif}
     EOF
   }
 }
@@ -304,6 +304,7 @@ module "lambda" {
   function_name                  = each.value.lambda_name == null ? module.locals[each.key].function_name : each.value.lambda_name
   description                    = "Send logs to Coralogix."
   version                        = "8.1.2"
+  region                         = var.region
   handler                        = "bootstrap"
   runtime                        = var.runtime
   architectures                  = [var.cpu_arch]
@@ -542,6 +543,7 @@ check "direct_otlp_requires_credentials" {
 }
 
 resource "aws_lambda_function_event_invoke_config" "invoke_on_failure" {
+  region = var.region
   for_each = {
     for key, integration_info in var.integration_info != null ? var.integration_info : local.integration_info : key => integration_info
     if var.notification_email != null
@@ -557,6 +559,7 @@ resource "aws_lambda_function_event_invoke_config" "invoke_on_failure" {
 }
 
 resource "aws_sns_topic_subscription" "this" {
+  region     = var.region
   depends_on = [aws_sns_topic.this]
   for_each = {
     for key, integration_info in var.integration_info != null ? var.integration_info : local.integration_info : key => integration_info
@@ -568,6 +571,7 @@ resource "aws_sns_topic_subscription" "this" {
 }
 
 resource "aws_lambda_permission" "sns_lambda_permission" {
+  region        = var.region
   count         = !local.is_traces && local.sns_enable ? 1 : 0
   statement_id  = "AllowExecutionFromSNS"
   action        = "lambda:InvokeFunction"
@@ -578,6 +582,7 @@ resource "aws_lambda_permission" "sns_lambda_permission" {
 }
 
 resource "aws_sns_topic_policy" "test" {
+  region = var.region
   count  = !local.is_traces && local.sns_enable && var.integration_type != "Sns" && var.create_sns_topic_policy ? 1 : 0
   arn    = data.aws_sns_topic.sns_topic[count.index].arn
   policy = data.aws_iam_policy_document.topic[count.index].json
@@ -585,11 +590,12 @@ resource "aws_sns_topic_policy" "test" {
 
 
 resource "aws_secretsmanager_secret" "coralogix_secret" {
+  region = var.region
   for_each = {
     for key, integration_info in var.integration_info != null ? var.integration_info : local.integration_info : key => integration_info
     if local.needs_coralogix_api_key && !local.api_key_is_arn && (integration_info.store_api_key_in_secrets_manager == null || integration_info.store_api_key_in_secrets_manager == true)
   }
-  name        = "lambda/coralogix/${data.aws_region.this.id}/coralogix-aws-shipper/coralogix-${random_string.this[each.key].result}"
+  name        = "lambda/coralogix/${data.aws_region.this.region}/coralogix-aws-shipper/coralogix-${random_string.this[each.key].result}"
   description = "Coralogix Send Your Data key Secret"
 
   lifecycle {
@@ -598,6 +604,7 @@ resource "aws_secretsmanager_secret" "coralogix_secret" {
 }
 
 resource "aws_secretsmanager_secret_version" "service_user" {
+  region = var.region
   for_each = {
     for key, integration_info in var.integration_info != null ? var.integration_info : local.integration_info : key => integration_info
     if local.needs_coralogix_api_key && !local.api_key_is_arn && (integration_info.store_api_key_in_secrets_manager == null || integration_info.store_api_key_in_secrets_manager == true)
@@ -608,9 +615,10 @@ resource "aws_secretsmanager_secret_version" "service_user" {
 }
 
 resource "aws_vpc_endpoint" "secretsmanager" {
+  region              = var.region
   count               = local.needs_coralogix_api_key && (var.store_api_key_in_secrets_manager || local.api_key_is_arn) && var.subnet_ids != null && var.create_endpoint ? 1 : 0
   vpc_id              = data.aws_subnet.subnet[0].vpc_id
-  service_name        = "com.amazonaws.${data.aws_region.this.id}.secretsmanager"
+  service_name        = "com.amazonaws.${data.aws_region.this.region}.secretsmanager"
   vpc_endpoint_type   = "Interface"
   subnet_ids          = var.subnet_ids
   security_group_ids  = var.security_group_ids
@@ -618,6 +626,7 @@ resource "aws_vpc_endpoint" "secretsmanager" {
 }
 
 resource "aws_sqs_queue" "DLQ" {
+  region                     = var.region
   count                      = var.enable_dlq ? 1 : 0
   name                       = "coralogix-aws-shipper-dlq-${random_string.id.result}"
   message_retention_seconds  = 1209600
@@ -626,6 +635,7 @@ resource "aws_sqs_queue" "DLQ" {
 }
 
 resource "aws_lambda_event_source_mapping" "dlq_sqs" {
+  region           = var.region
   depends_on       = [module.lambda]
   count            = !local.is_traces && var.enable_dlq ? 1 : 0
   event_source_arn = aws_sqs_queue.DLQ[0].arn

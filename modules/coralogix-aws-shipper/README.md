@@ -51,6 +51,7 @@ If you're deploying multiple integrations through the same S3 bucket, you'll nee
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_coralogix_region"></a> [coralogix\_region](#input\_coralogix\_region) | The Coralogix location region, available options: [`EU1`, `EU2`, `AP1`, `AP2`, `AP3`, `US1`, `US2`, `US3`, `Custom`] | `string` | n/a | yes |
+| <a name="input_region"></a> [region](#input\_region) | AWS Region for the shipper resources and the resources it reads (log groups, buckets, topics, queues, streams). Defaults to the Region of the AWS provider configuration. Requires AWS provider v6 or later. | `string` | `null` | no |
 | <a name="input_custom_domain"></a> [custom_domain](#input\_custom\_domain) | If using a custom domain name for your private cluster, Coralogix will send telemetry from the specified address (e.g. custom.coralogix.com). There is no need to add `ingress.` to the domain.| `string` | n/a | no |
 | <a name="input_integration_type"></a> [integration_type](#input\_data\_type) | The AWS service to integrate with Coralogix. Possible values: S3, CloudTrail, VpcFlow, CloudWatch, S3Csv, SNS, SQS, Kinesis, CloudFront, MSK, Kafka, EcrScan. | `string` | `S3` | yes |
 | <a name="input_api_key"></a> [api\_key](#input\_api_\_key) | The Coralogix Send Your Data - [API key](https://coralogix.com/docs/send-your-data-api-key/) validates your authenticity. This value can be a direct Coralogix API key or an AWS secret manager ARN containing the API key. Required for metrics, REST logs, and direct Coralogix OTLP; leave empty for Collector OTLP.| `string` | n/a | yes |
@@ -479,6 +480,29 @@ module "coralogix_aws_shipper" "coralogix_firehose_metrics_private_link" {
   ]
 }
 ```
+
+## Deploying to multiple Regions
+
+With AWS provider v6 you can configure the provider once per account and choose the Region per module call with `region`. When `region` is not set, the module uses the provider's Region.
+
+```hcl
+provider "aws" {
+  region = "us-east-1"
+}
+
+module "shipper_us_east_1" {
+  source = "coralogix/aws-shipper/coralogix"
+  # ...
+}
+
+module "shipper_eu_west_1" {
+  source = "coralogix/aws-shipper/coralogix"
+  region = "eu-west-1"
+  # ...
+}
+```
+
+As always, deploy the shipper in the same Region as the resource it reads from. If you set `custom_s3_bucket`, the bucket must be in `region`.
 
 ## Log Transformation (Starlark)
 
