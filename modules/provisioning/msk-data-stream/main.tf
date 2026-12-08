@@ -20,10 +20,10 @@ resource "random_string" "unique" {
 resource "aws_vpc" "vpc" {
   cidr_block           = var.vpc_cidr_block == null ? "193.169.0.0/20" : var.vpc_cidr_block
   enable_dns_hostnames = true
-  tags = {
+  tags = merge(var.tags, {
     Name               = "coralogix-msk-endpoint-vpc-${random_string.unique.result}"
     coralogix_resource = "coralogix msk vpc"
-  }
+  })
 }
 
 ### Public Subnets ###
@@ -33,17 +33,17 @@ resource "aws_subnet" "public" {
   cidr_block              = var.vpc_cidr_block == null ? "193.169.${count.index + 3}.0/24" : var.subnet_cidr_blocks[count.index]
   map_public_ip_on_launch = true
   availability_zone       = data.aws_availability_zones.azs.names[count.index]
-  tags = {
+  tags = merge(var.tags, {
     Name               = "coralogix-msk-endpoint-public-subnet-${random_string.unique.result}"
     coralogix_resource = "coralogix msk subnet"
-  }
+  })
 }
 
 resource "aws_internet_gateway" "igw" {
   vpc_id = aws_vpc.vpc.id
-  tags = {
+  tags = merge(var.tags, {
     coralogix_resource = "coralogix msk internet gateway"
-  }
+  })
 }
 
 resource "aws_route_table" "public" {
@@ -54,10 +54,10 @@ resource "aws_route_table" "public" {
     cidr_block = "0.0.0.0/0"
     gateway_id = aws_internet_gateway.igw.id
   }
-  tags = {
+  tags = merge(var.tags, {
     Name               = "coralogix-msk-endpoint-public-route-table-${random_string.unique.result}"
     coralogix_resource = "coralogix msk route table"
-  }
+  })
 }
 
 resource "aws_route_table_association" "public" {
@@ -69,18 +69,18 @@ resource "aws_route_table_association" "public" {
 resource "aws_eip" "nat" {
   count  = 3
   domain = "vpc"
-  tags = {
+  tags = merge(var.tags, {
     coralogix_resource = "coralogix msk nat eip"
-  }
+  })
 }
 
 resource "aws_nat_gateway" "nat" {
   count         = 3
   allocation_id = aws_eip.nat[count.index].id
   subnet_id     = aws_subnet.public[count.index].id
-  tags = {
+  tags = merge(var.tags, {
     coralogix_resource = "coralogix msk nat gateway"
-  }
+  })
 }
 
 ### Security Group ###
@@ -99,10 +99,10 @@ resource "aws_security_group" "sg" {
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
-  tags = {
+  tags = merge(var.tags, {
     Name               = "coralogix-msk-endpoint-security-group-${random_string.unique.result}"
     coralogix_resource = "coralogix msk security group"
-  }
+  })
 }
 
 ### MSK Cluster ###
@@ -129,9 +129,9 @@ resource "aws_msk_cluster" "coralogix-msk-cluster" {
     }
     security_groups = [aws_security_group.sg.id]
   }
-  tags = {
+  tags = merge(var.tags, {
     coralogix_resource = "coralogix msk cluster"
-  }
+  })
 }
 
 resource "aws_msk_cluster_policy" "coralogix-msk-cluster-policy" {

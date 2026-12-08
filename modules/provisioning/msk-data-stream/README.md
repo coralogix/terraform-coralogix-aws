@@ -19,6 +19,7 @@ The module can run only on the following regions: eu-west-1, eu-north-1, ap-sout
 
 | Variable name | Description | Type | Default | Required | 
 |------|-------------|------|------|:--------:|
+| `tags` | Additional AWS tags for resources created by this module that support tagging. Module-defined coralogix_resource and Name tags take precedence. | `map(string)` | `{}` | no |
 | aws_region | The AWS region that you want to create the S3 bucket, Must be the same as the AWS region where your [coralogix account](https://coralogix.com/docs/coralogix-domain/) is set. Allowd values: eu-west-1, eu-north-1, ap-southeast-1, ap-south-1, us-east-2, us-west-2, custom | `string` | n/a | :heavy_check_mark: |
 | cluster_name | Name for the Cluster that the module will create | `string` | `coralogix-msk-cluster` | |
 | vpc_cidr_block | CIDR for the vpc that the module will create, needs to be in the formate `10.0.0.0/20`. In case that you set this variable you will aslo need to set a value to the `subnet_cidr_blocks` variable | `string` | `193.168.0.0/20` | |
@@ -28,4 +29,4 @@ The module can run only on the following regions: eu-west-1, eu-north-1, ap-sout
 
 ## Tagging
 
-The module has no tags input. The resources it creates are tagged through the `default_tags` block of the AWS provider you pass in. Each taggable network resource and the MSK cluster also carry a fixed `coralogix_resource` tag, and some also carry a `Name` tag. Resource tags win over provider `default_tags` when keys collide, so you cannot override those keys through `default_tags`.
+Pass `tags` to tag the VPC, subnets, internet gateway, route tables, Elastic IPs, NAT gateways, security group, and MSK cluster. Each resource retains its module-defined `coralogix_resource` and, where present, its generated `Name`. On resources without a generated name, callers can set `Name`.

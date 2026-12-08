@@ -77,3 +77,9 @@ variable "coralogix_cidr_mapping" {
     "custom"         = ["0.0.0.0/0"]
   }
 }
+
+variable "tags" {
+  description = "Additional AWS tags for resources created by this module that support tagging. Module-defined coralogix_resource and Name tags take precedence."
+  type        = map(string)
+  default     = {}
+}

@@ -88,3 +88,9 @@ variable "enforce_https" {
   description = "If true, add a bucket policy statement that denies all non-HTTPS requests (aws:SecureTransport = false) on the archive buckets."
   default     = true
 }
+
+variable "tags" {
+  description = "Additional AWS tags for resources created by this module that support tagging. The module sets aws-apn-id on each bucket and callers cannot override it."
+  type        = map(string)
+  default     = {}
+}

@@ -56,14 +56,15 @@ jobs:
         uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
 
       - name: Terraform native tests
+        env:
+          PACKAGE: ${{ matrix.package }}
         run: |
-          if [ ! -d "modules/${{ matrix.package }}/tests" ]; then
-            echo "[INFO] No native tests for ${{ matrix.package }}."
-            exit 0
-          fi
-          cd "modules/${{ matrix.package }}"
-          terraform init -backend=false
-          terraform test
+          for tests in "modules/$PACKAGE/tests" "modules/$PACKAGE"/*/tests; do
+            [ -d "$tests" ] || continue
+            dir=$(dirname "$tests")
+            terraform -chdir="$dir" init -backend=false
+            terraform -chdir="$dir" test
+          done
           
       - name: Check for missing test directories
         run: |
@@ -78,18 +79,21 @@ jobs:
           fi
           
       - name: Compare variables in test file and in the module
+        env:
+          PACKAGE: ${{ matrix.package }}
         run: |
-          if [[ ${{ matrix.package }} != "locals_variables" ]]; then
-            chmod +x tests/test_variables_script.sh
-            output=$(tests/test_variables_script.sh modules/${{ matrix.package }}/variables.tf tests/${{ matrix.package }}/${{ matrix.package }}.tf)
-            # Check if the output is empty
-            if [ -z "$output" ]; then
-              echo "[INFO] Test file for module ${{ matrix.package }} is currect."
-            else
-              echo "[ERROR] This variables are missing in the module test file: $output"
+          [[ "$PACKAGE" == "locals_variables" ]] && exit 0
+          for vars in "modules/$PACKAGE/variables.tf" "modules/$PACKAGE"/*/variables.tf; do
+            [ -f "$vars" ] || continue
+            module=$(basename "$(dirname "$vars")")
+            fixture="tests/$PACKAGE/$module.tf"
+            test -f "$fixture"
+            missing=$(bash tests/test_variables_script.sh "$vars" "$fixture")
+            if [[ -n "$missing" ]]; then
+              echo "Missing required variables in $fixture: $missing"
               exit 1
             fi
-          fi
+          done
 
   plan:
     name: Plan

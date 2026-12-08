@@ -21,6 +21,7 @@ The module can run only on the following regions eu-west-1,eu-north-1,ap-southea
 
 | Variable name | Description | Type | Default | Required | 
 |---------------|-------------|------|---------|:--------:|
+| `tags` | Additional AWS tags for resources created by this module that support tagging. The module sets aws-apn-id on each bucket and callers cannot override it. | `map(string)` | `{}` | no |
 | aws_region | The AWS region that you want to create the S3 bucket, Must be the same as the AWS region where your [coralogix account](https://coralogix.com/docs/coralogix-domain/) is set. Allowd values: eu-west-1, eu-north-1, ap-southeast-1,ap-southeast-1, ap-south-1, us-east-2, us-west-2 | `string` | n/a | :heavy_check_mark: |
 | logs_bucket_name | The name of the S3 bucket to create for the logs archive (Leave empty if not needed), Note: bucket name must follow [AWS naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html) | `string` | n/a | |
 | metrics_bucket_name | The name of the S3 bucket to create for the metrics archive (Leave empty if not needed), Note: bucket name must follow [AWS naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html) | `string` | n/a | |
@@ -32,7 +33,7 @@ The module can run only on the following regions eu-west-1,eu-north-1,ap-southea
 
 ## Tagging
 
-The module has no tags input. The buckets are tagged through the `default_tags` block of the AWS provider you pass in. Each bucket also carries a fixed `aws-apn-id` tag set by the module. Resource tags win over provider `default_tags` when keys collide, so you cannot override `aws-apn-id` through `default_tags`.
+Pass `tags` to tag each logs or metrics archive bucket you create. Both buckets retain the module's `aws-apn-id` value on collision with caller or provider tags.
 
 ## Outputs
 

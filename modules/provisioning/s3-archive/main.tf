@@ -1,4 +1,6 @@
 locals {
+  tags = merge(var.tags, { "aws-apn-id" = "pc:d69qgozzky3nktjixw65qcret" })
+
   is_logs_bucket_name_empty    = var.logs_bucket_name != null
   is_metrics_bucket_name_empty = var.metrics_bucket_name != null
   is_same_bucket_name          = var.logs_bucket_name == var.metrics_bucket_name
@@ -20,9 +22,7 @@ resource "aws_s3_bucket" "logs_bucket_name" {
   bucket        = var.logs_bucket_name
   force_destroy = var.logs_bucket_force_destroy
 
-  tags = {
-    "aws-apn-id" = "pc:d69qgozzky3nktjixw65qcret"
-  }
+  tags = local.tags
 }
 
 resource "aws_s3_bucket" "metrics_bucket_name" {
@@ -30,9 +30,7 @@ resource "aws_s3_bucket" "metrics_bucket_name" {
   bucket        = var.metrics_bucket_name
   force_destroy = var.metrics_bucket_force_destroy
 
-  tags = {
-    "aws-apn-id" = "pc:d69qgozzky3nktjixw65qcret"
-  }
+  tags = local.tags
 }
 
 resource "aws_s3_bucket_policy" "logs_bucket_policy" {

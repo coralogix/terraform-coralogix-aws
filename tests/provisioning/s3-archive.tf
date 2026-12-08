@@ -14,6 +14,9 @@ provider "aws" {
 
 module "s3-archive" {
   source = "../../modules/provisioning/s3-archive"
+  tags   = { CostCenter = "observability" }
 
-  aws_region = "eu-west-1"
+  logs_bucket_name    = "cx-test-logs-archive"
+  metrics_bucket_name = "cx-test-metrics-archive"
+  aws_region          = "eu-west-1"
 }
