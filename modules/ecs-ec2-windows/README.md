@@ -160,6 +160,10 @@ service_discovery_registry_arn = "arn:aws:servicediscovery:REGION:ACCOUNT:servic
 
 Get the ARN from the telemetry-shippers stack: `terraform -chdir=path/to/telemetry-shippers/otel-ecs-ec2-windows/terraform output -raw service_discovery_agent_arn`. Ensure the agent runs in the same VPC and security group (or one that allows TCP 4317 from those tasks) so discovery and connectivity work.
 
+## Tagging
+
+The optional `tags` map is applied to the log group, IAM roles, task definition, and ECS service the module creates. The log group and IAM roles also get `ecs:taskDefinition:createdFrom = terraform`; the task definition and service get a `Name` tag instead. Your `tags` win if a key collides with either. Tags from the AWS provider's `default_tags` block also apply, and resource tags win over them when keys collide.
+
 ## Notes
 
 - The module does **not** create the ECS cluster, launch template, or ASG. Use an existing Windows ECS cluster (e.g. created separately or via the [telemetry-shippers terraform root](https://github.com/coralogix/telemetry-shippers/tree/main/otel-ecs-ec2-windows/terraform) for reference).

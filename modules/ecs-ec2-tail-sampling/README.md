@@ -269,6 +269,10 @@ Services can be discovered using DNS names:
 - Gateway: `grpc-gateway.cx-otel`
 - Receiver: `grpc-receiver.cx-otel`
 
+## Tagging
+
+The optional `tags` map is applied to every taggable resource the module creates (Cloud Map namespace and services, IAM roles, task definitions, and ECS services), together with `ecs:taskDefinition:createdFrom = terraform`. Your `tags` win if a key collides. Tags from the AWS provider's `default_tags` block also apply, and resource tags win over them when keys collide.
+
 ## Notes
 
 - This module is designed for ECS EC2 launch type only

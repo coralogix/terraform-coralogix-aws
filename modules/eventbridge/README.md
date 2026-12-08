@@ -92,6 +92,9 @@ The coralogix region variable accepts one of the following regions:
 No outputs.
 
 
+## Tagging
+This module has no tags input. The resources it creates are tagged only through the `default_tags` block of the AWS provider you pass in. The module defines `terraform-module`, `terraform-module-version`, and `managed-by` tags in its locals, but does not currently apply them to any resource.
+
 ## Events Sources
 ### EC2
 * AWS API call via cloudtrail

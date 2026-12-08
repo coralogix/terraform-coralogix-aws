@@ -86,7 +86,7 @@ It's recommended to use this module for:
 | <a name="input_architecture"></a> [architecture](#input\_architecture) | Lambda function architecture | `string` | `x86_64` | no |
 | <a name="input_notification_email"></a> [notification_email](#input\_notification\_email) | Failure notification email address | `string` | `null` | no |
 | <a name="input_sns_kms_key_arn"></a> [sns\_kms\_key\_arn](#input\_sns\_kms\_key\_arn) | Optional KMS key ARN (not an alias) to encrypt the Lambda failure-notification SNS topic. Leave null for no encryption. The key policy must allow `sns.amazonaws.com` and the Lambda execution role to use `kms:Decrypt` and `kms:GenerateDataKey*`. | `string` | `null` | no |
-| <a name="input_tags"></a> [tags](#input\_tags) | A map of tags to add to all resources | `map(string)` | `{}` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Tags for the metadata SQS queue, the collector and generator Lambda functions with their IAM roles and log groups, the generator's SQS event source mapping, and the failure SNS topic. The module's `Provider` and `License` tags win on collision. See [Tagging](#tagging). | `map(string)` | `{}` | no |
 | <a name="input_cloudwatch_logs_retention_in_days"></a> [cloudwatch\_logs\_retention\_in\_days](#input\_cloudwatch\_logs\_retention\_in\_days) | Retention time of the Cloudwatch log group in which the logs of the lambda function are written to | `number` | `null` | no |
 
 ### Security Parameters
@@ -103,6 +103,12 @@ It's recommended to use this module for:
 2. The `Schedule` parameter needs to be longer than the time it takes to collect the metadata. For example, if it takes 10 minutes to collect the metadata from all lambda functions, the `Schedule` parameter should be set to `rate(15 minutes)` at least.
 3. The `ResourceTtlMinutes` parameter needs to be longer than the `Schedule` parameter. For example, if the `Schedule` parameter is set to `rate(15 minutes)`, the `ResourceTtlMinutes` parameter should be set to at least 20 minutes.
 4. You shoud use the `custom_s3_bucket` variable only when you need to deploy the integration in aws region that coralogix doesn't have a public bucket in (i.e for GovCloud), when using this variable you will need to create a bucket in the region that you want to run the integration in, and pass this bucket name as `custom_s3_bucket`. The module will download the integration file to your local workspace, and then upload these files to the `custom_s3_bucket`, and remove the file from your local workspace.
+
+## Tagging
+
+The optional `tags` map is applied to the metadata SQS queue, the collector and generator Lambda functions (including their IAM roles and log groups), the generator's SQS event source mapping, and the failure-notification SNS topic, merged with the module's own `Provider` and `License` tags, which win if a key collides. Other resources, such as the EventBridge rules, the Secrets Manager secret, and the CloudTrail trail and bucket, do not receive `tags`.
+
+To tag everything the module creates, use the `default_tags` block of the AWS provider. Tags set on a resource win over `default_tags` when keys collide.
 
 ## Coralgoix regions
 | Coralogix region | AWS Region | Coralogix Domain |

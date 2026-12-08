@@ -20,3 +20,7 @@ You will need to deploy one layer per AWS Region you want to use. For now.
 ## Outputs
 
 lambda_layer_version_arn --> the arn on the lambde layer.
+
+## Tagging
+
+This module has no tags input. It creates only a Lambda layer version, and AWS does not support tags on Lambda layers, so the AWS provider's `default_tags` have no effect here either.

@@ -7,6 +7,7 @@ variable "aws_region" {
 variable "ecs_cluster_name" {
   description = "Name of the AWS ECS Cluster to deploy the Coralogix OTEL Collector. Supports Amazon EC2 instances only, not Fargate."
   type        = string
+  default     = "new-cluster"
 }
 
 variable "name_prefix" {
@@ -19,21 +20,25 @@ variable "name_prefix" {
 variable "vpc_id" {
   description = "VPC ID for CloudMap namespace and ECS services"
   type        = string
+  default     = "vpc-12345678"
 }
 
 variable "subnet_ids" {
   description = "List of subnet IDs for ECS services"
   type        = list(string)
+  default     = ["subnet-12345678", "subnet-87654321"]
 }
 
 variable "security_group_ids" {
   description = "List of security group IDs for ECS services"
   type        = list(string)
+  default     = ["sg-12345678"]
 }
 
 variable "deployment_type" {
   description = "Deployment type: 'tail-sampling' or 'central-cluster'"
   type        = string
+  default     = "tail-sampling"
   validation {
     condition     = contains(["tail-sampling", "central-cluster"], var.deployment_type)
     error_message = "Deployment type must be one of: tail-sampling, central-cluster."
@@ -43,12 +48,13 @@ variable "deployment_type" {
 variable "s3_config_bucket" {
   description = "S3 bucket name containing the configuration files"
   type        = string
+  default     = "test-otel-configs"
 }
 
 variable "agent_s3_config_key" {
   description = "S3 object key for the Agent configuration file (required for tail-sampling deployment)"
   type        = string
-  default     = null
+  default     = "configs/agent-config.yaml"
 
   validation {
     condition     = (var.deployment_type == "tail-sampling") ? (var.agent_s3_config_key != null) : true
@@ -59,12 +65,13 @@ variable "agent_s3_config_key" {
 variable "gateway_s3_config_key" {
   description = "S3 object key for the Gateway configuration file"
   type        = string
+  default     = "configs/gateway-config.yaml"
 }
 
 variable "receiver_s3_config_key" {
   description = "S3 object key for the Receiver configuration file (required for central-cluster deployment)"
   type        = string
-  default     = null
+  default     = "configs/receiver-config.yaml"
 
   validation {
     condition     = (var.deployment_type == "central-cluster") ? (var.receiver_s3_config_key != null) : true
@@ -75,7 +82,7 @@ variable "receiver_s3_config_key" {
 variable "image_version" {
   description = "The Coralogix Distribution OpenTelemetry Image Version/Tag. See: https://hub.docker.com/r/coralogixrepo/coralogix-otel-collector/tags. Required when custom_image is not provided."
   type        = string
-  default     = null
+  default     = "v0.5.0"
 
   validation {
     condition     = var.custom_image != null || var.image_version != null
@@ -108,6 +115,7 @@ variable "custom_domain" {
 variable "api_key" {
   description = "The Send-Your-Data API key for your Coralogix account. See: https://coralogix.com/docs/send-your-data-api-key/"
   type        = string
+  default     = "dummy-api-key"
   sensitive   = true
 }
 

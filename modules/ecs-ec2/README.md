@@ -212,6 +212,10 @@ You can control health checks using:
 | `profiling_enabled cannot be used with task_definition_arn` | You enabled profiling in service-only mode. | Disable profiling or omit `task_definition_arn` so the module can create the profiling task. |
 | `profiling_s3_config_bucket and profiling_s3_config_key must both be set or both be null` | You set only one of the profiling S3 path inputs. | Set both values, or leave both unset. |
 
+## Tagging
+
+The optional `tags` map is applied to every IAM role, task definition, and ECS service the module creates. The IAM roles also get `ecs:taskDefinition:createdFrom = terraform`; task definitions and services get a `Name` tag instead. Your `tags` win if a key collides with either. Tags from the AWS provider's `default_tags` block also apply, and resource tags win over them when keys collide.
+
 ## Outputs
 
 | Name | Description |

@@ -236,6 +236,10 @@ To use a custom domain, set the `custom_domain` variable (e.g. `cust.coralogix-1
 ## Metrics output format
 The CloudWatch metric stream format is set with `output_format` (`opentelemetry0.7`, the default, or `json`). The Firehose integration type is set with `integration_type_metrics`: `CloudWatch_Metrics_OpenTelemetry070_WithAggregations` (default) or `CloudWatch_Metrics_OpenTelemetry070`. Both integration types expect OpenTelemetry 0.7, so keep `output_format` at `opentelemetry0.7`.
 
+## Tagging
+This module uses `user_supplied_tags` and `override_default_tags` instead of a `tags` input. `user_supplied_tags` is applied to every taggable resource the module creates. With `override_default_tags = false` (the default), the module also adds its own `terraform-module`, `terraform-module-version`, `managed-by`, and `custom_endpoint` tags, which win if a key collides with yours. With `override_default_tags = true`, those four tags are dropped and `user_supplied_tags` is applied on its own, with one exception that holds either way: the backup bucket the module creates is always tagged `Name` with the bucket name, which wins over a `Name` key in `user_supplied_tags`.
+
+`override_default_tags` refers to the module's own tags, not the AWS provider's `default_tags`. Provider `default_tags` still apply to every taggable resource, and resource tags win over them when keys collide.
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements

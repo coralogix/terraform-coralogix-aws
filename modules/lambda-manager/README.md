@@ -25,6 +25,10 @@ The module runs Lambda Manager 3.0.0, which reconciles instead of scanning once:
 
 The function tags every log group it manages. If you also manage those log groups in Terraform, that tag reads as drift and the next apply strips it, which drops the group out of the manager's index until the next reconcile re-tags it. Add `lifecycle { ignore_changes = [tags, tags_all] }` to those log group resources.
 
+## Tagging
+
+This module has no tags input. The Lambda function, its IAM role and log group, the SNS topic, and the EventBridge rule are tagged only through the `default_tags` block of the AWS provider you pass in. The runtime tags the function puts on the log groups it manages are separate; see [How it works](#how-it-works).
+
 ## Requirements
 
 | Name | Version |
