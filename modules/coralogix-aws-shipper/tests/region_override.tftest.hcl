@@ -30,6 +30,11 @@ run "region_override_is_applied_to_regional_resources" {
   }
 
   assert {
+    condition     = local.default_code_bucket == "coralogix-serverless-repo-eu-west-1"
+    error_message = "The Lambda code must be loaded from the code bucket in var.region."
+  }
+
+  assert {
     condition     = aws_sqs_queue.DLQ[0].region == "eu-west-1"
     error_message = "The DLQ must be created in var.region."
   }
@@ -48,8 +53,13 @@ run "region_override_is_applied_to_regional_resources" {
 run "default_region_is_left_to_the_provider" {
   command = plan
 
+  override_data {
+    target = data.aws_region.this
+    values = { region = "us-east-1" }
+  }
+
   assert {
-    condition     = var.region == null
-    error_message = "region defaults to null so resources use the provider's Region."
+    condition     = local.default_code_bucket == "coralogix-serverless-repo-us-east-1"
+    error_message = "With region unset, the Lambda code must come from the provider's Region."
   }
 }
