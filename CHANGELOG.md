@@ -1,5 +1,13 @@
 # Changelog
 
+## v4.19.0
+
+#### **coralogix-aws-shipper**
+### 💡 Enhancements 💡
+- Add optional `region` input. It sets the AWS provider v6 per-resource `region` on every regional resource, data source and the Lambda module, so one provider configuration can deploy shippers to several Regions. When unset, the provider's Region is used as before.
+### 🧰 Bug fixes 🧰
+- Read the Region from `data.aws_region.this.region` instead of the deprecated `id` attribute, removing the deprecation warnings on AWS provider 6.x.
+
 ## v4.18.2
 
 #### **firehose-metrics**

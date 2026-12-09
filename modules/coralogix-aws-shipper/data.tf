@@ -1,40 +1,49 @@
-data "aws_region" "this" {}
+data "aws_region" "this" {
+  region = var.region
+}
 
 data "aws_caller_identity" "this" {}
 
 data "aws_subnet" "subnet" {
-  count = (var.store_api_key_in_secrets_manager || local.api_key_is_arn) && var.subnet_ids != null ? 1 : 0
-  id    = var.subnet_ids[0]
+  region = var.region
+  count  = (var.store_api_key_in_secrets_manager || local.api_key_is_arn) && var.subnet_ids != null ? 1 : 0
+  id     = var.subnet_ids[0]
 }
 
 data "aws_cloudwatch_log_group" "this" {
+  region   = var.region
   for_each = local.log_groups
   name     = each.key
 }
 
 data "aws_s3_bucket" "this" {
+  region   = var.region
   for_each = local.s3_bucket_names
   bucket   = each.value
 }
 
 data "aws_s3_bucket" "dlq_bucket" {
+  region = var.region
   count  = var.enable_dlq ? 1 : 0
   bucket = var.dlq_s3_bucket
 }
 
 data "aws_sns_topic" "sns_topic" {
-  count = local.sns_enable ? 1 : 0
-  name  = var.sns_topic_name
+  region = var.region
+  count  = local.sns_enable ? 1 : 0
+  name   = var.sns_topic_name
 }
 
 data "aws_sqs_queue" "name" {
-  count = var.sqs_name != null ? 1 : 0
-  name  = var.sqs_name
+  region = var.region
+  count  = var.sqs_name != null ? 1 : 0
+  name   = var.sqs_name
 }
 
 data "aws_kinesis_stream" "kinesis_stream" {
-  count = var.kinesis_stream_name != null ? 1 : 0
-  name  = var.kinesis_stream_name
+  region = var.region
+  count  = var.kinesis_stream_name != null ? 1 : 0
+  name   = var.kinesis_stream_name
 }
 
 data "aws_iam_policy_document" "topic" {
@@ -83,6 +92,7 @@ data "aws_partition" "current" {}
 # Buckets without versioning return no version, and the Lambda then behaves as it did
 # before -- see the custom_s3_bucket note in README.md.
 data "aws_s3_object" "staged_artifact" {
+  region = var.region
   # Only where the key cannot change on its own. A pinned source_code_version (or, in
   # GovCloud, the default version) puts the version in the key, so the Lambda already has something to react to and this read
   # would buy nothing -- while still costing the provider identity s3:GetObject on a

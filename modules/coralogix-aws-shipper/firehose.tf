@@ -14,7 +14,7 @@ resource "aws_iam_role_policy" "s3_firehose_metrics_policy" {
       {
         Effect   = "Allow"
         Action   = ["logs:PutLogEvents", "logs:CreateLogStream"]
-        Resource = ["${local.arn_prefix}:logs:${data.aws_region.this.id}:${data.aws_caller_identity.this.account_id}:log-group:${aws_cloudwatch_log_group.firehose_log_group[0].name}:*"]
+        Resource = ["${local.arn_prefix}:logs:${data.aws_region.this.region}:${data.aws_caller_identity.this.account_id}:log-group:${aws_cloudwatch_log_group.firehose_log_group[0].name}:*"]
       },
       {
         Effect   = "Allow"
@@ -47,7 +47,8 @@ resource "aws_iam_role" "s3_firehose_metrics_role" {
 
 # firehose failed messages destination log group
 resource "aws_cloudwatch_log_group" "firehose_log_group" {
-  count = var.telemetry_mode == "metrics" ? 1 : 0
+  region = var.region
+  count  = var.telemetry_mode == "metrics" ? 1 : 0
 
   name = "firehose_log_group"
 
@@ -58,7 +59,8 @@ resource "aws_cloudwatch_log_group" "firehose_log_group" {
 }
 
 resource "aws_cloudwatch_log_stream" "firehose_log_stream" {
-  count = var.telemetry_mode == "metrics" ? 1 : 0
+  region = var.region
+  count  = var.telemetry_mode == "metrics" ? 1 : 0
 
   name           = "firehose_log_stream"
   log_group_name = aws_cloudwatch_log_group.firehose_log_group[0].name
@@ -83,6 +85,7 @@ resource "aws_iam_role_policy" "cloudwatch_metrics_policy" {
 
 # cloudwatch metrics stream
 resource "aws_cloudwatch_metric_stream" "cloudWatch_metric_stream" {
+  region        = var.region
   count         = var.telemetry_mode == "metrics" ? 1 : 0
   name          = "metrics-firehose-shipper-test-coralogix-metric-stream-${random_string.id.result}"
   role_arn      = aws_iam_role.cloudwatch_metrics_role[0].arn
@@ -119,6 +122,7 @@ resource "aws_iam_role" "cloudwatch_metrics_role" {
 }
 
 resource "aws_kinesis_firehose_delivery_stream" "extended_s3_stream" {
+  region      = var.region
   count       = var.telemetry_mode == "metrics" ? 1 : 0
   name        = "terraform-kinesis-firehose-extended-s3-test-stream"
   destination = "extended_s3"
