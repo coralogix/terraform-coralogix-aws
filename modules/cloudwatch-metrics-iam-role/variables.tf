@@ -1,16 +1,21 @@
 variable "coralogix_company_id" {
   description = "Coralogix company ID, used for security validation. Found in Settings > Send Your Data > Company ID"
   type        = string
+
+  validation {
+    condition     = can(regex("^[0-9]+$", var.coralogix_company_id))
+    error_message = "Use the numeric company ID of the Coralogix team that will assume the role."
+  }
 }
 
 
 variable "external_id_secret" {
-  description = "ExternalIdSecret for sts:AssumeRole. Use a random value."
+  description = "Random prefix of the external ID, 16 to 1224 characters. The module appends @ and the company ID."
   type        = string
 
   validation {
-    condition     = length(var.external_id_secret) >= 2 && length(var.external_id_secret) <= 1224 && can(regex("^[A-Za-z0-9+=,\\.@:/-]+$", var.external_id_secret))
-    error_message = "The external_id_secret must be 2-1224 characters long and may only contain alphanumeric characters and the symbols +, =, ,, ., @, :, /, - (no whitespace allowed)."
+    condition     = length(var.external_id_secret) >= 16 && length(var.external_id_secret) <= 1224 && can(regex("^[A-Za-z0-9_+=,.:/-]+$", var.external_id_secret))
+    error_message = "The external_id_secret must be 16-1224 characters long and may only contain alphanumeric characters and the symbols +, =, ,, ., _, :, /, - (no whitespace allowed)."
   }
 }
 

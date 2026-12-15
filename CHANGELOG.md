@@ -1,5 +1,11 @@
 # Changelog
 
+## v5.0.0
+
+#### **cloudwatch-metrics-iam-role**
+### Breaking changes
+- Require a numeric company ID and a 16–1224 character secret for AWS Metrics 1.1.0 and later. The secret now accepts underscores and excludes `@`. If you change either input, update the integration with the new `external_id` output immediately after applying.
+
 ## v4.19.0
 
 #### **coralogix-aws-shipper**

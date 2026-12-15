@@ -7,7 +7,7 @@
   - `coralogix_company_id` – Your Coralogix company ID.
   - `coralogix_region` – AWS region for deployment.
   - `role_name` – Name of the IAM role to create.
-  - `external_id_secret` – Prefix of External ID used for `sts:AssumeRole` (formatted as `<external_id_secret>@<coralogix_company_id>`).
+  - `external_id_secret` – Random prefix of at least 16 characters for the external ID used for `sts:AssumeRole` (formatted as `<external_id_secret>@<coralogix_company_id>`).
 
 - **Module Usage Example:**
 
@@ -15,8 +15,8 @@
   module "coralogix_role" {
     source = ""coralogix/aws/coralogix//modules/cloudwatch-metrics-iam-role""
 
-    coralogix_company_id = "01234567890"
+    coralogix_company_id = "1234567"
     coralogix_region     = "US2"
     role_name            = "coralogix-aws-metrics-integration-role"
-    external_id_secret   = "c0r4l0g1x"
+    external_id_secret   = "example_93a7bc12"
   }

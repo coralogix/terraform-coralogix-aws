@@ -28,7 +28,7 @@ module "coralogix_role" {
   coralogix_region     = "US2"
 
   role_name          = "coralogix-aws-metrics-integration-role"
-  external_id_secret = random_id.this.id
+  external_id_secret = random_id.this.hex
 
 }
 
