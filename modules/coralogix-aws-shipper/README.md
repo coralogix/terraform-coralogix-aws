@@ -33,7 +33,7 @@ This integration guide walks you through completing the predefined Lambda functi
 
 ### Universal configuration
 
-You need to use an existing Coralogix [Send-Your-Data API key](https://coralogix.com/docs/send-your-data-management-api/) to make the connection. Also, make sure your integration is [region-specific](https://coralogix.com/docs/coralogix-domain/). You should always deploy the AWS Lambda function in the same AWS region as your resource (e.g. the S3 bucket).
+You need to use an existing Coralogix [Send-Your-Data API key](https://coralogix.com/docs/send-your-data-api-key/) to make the connection. Also, make sure your integration is [region-specific](https://coralogix.com/docs/coralogix-domain/). You should always deploy the AWS Lambda function in the same AWS region as your resource (e.g. the S3 bucket).
 
 **Using a single S3 bucket for multiple integrations**
 
