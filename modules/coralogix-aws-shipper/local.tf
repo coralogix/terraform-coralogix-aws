@@ -18,7 +18,7 @@ locals {
   # so there is no unversioned "latest" key to track. An unpinned GovCloud deployment
   # therefore gets govcloud_default_version, the release template-govcloud.yaml deploys.
   # Bump it together with that template.
-  govcloud_default_version = "1.5.2"
+  govcloud_default_version = "1.6.1"
   artifact_version         = var.source_code_version != "" ? var.source_code_version : (local.artifact_source_is_govcloud ? local.govcloud_default_version : "")
   artifact_key = local.artifact_version != "" ? "coralogix-aws-shipper-${local.artifact_arch}-${local.artifact_version}.zip" : (
     var.cpu_arch == "arm64" ? "coralogix-aws-shipper.zip" : "coralogix-aws-shipper-${local.artifact_arch}.zip"

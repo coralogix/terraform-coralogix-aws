@@ -36,7 +36,7 @@ run "govcloud_unpinned_deploys_the_default_release_from_the_distribution_bucket"
 
   assert {
     condition = alltrue([for l in module.lambda :
-      l.s3_object.bucket == "coralogix-public-artifacts-us-gov-east-1" && l.s3_object.key == "coralogix-aws-shipper-arm64-1.5.2.zip"
+      l.s3_object.bucket == "coralogix-public-artifacts-us-gov-east-1" && l.s3_object.key == "coralogix-aws-shipper-arm64-1.6.1.zip"
     ])
     error_message = "Unpinned GovCloud must load the default release's versioned key from the distribution bucket in its own region."
   }
@@ -95,7 +95,7 @@ run "govcloud_custom_bucket_stages_the_default_release_from_the_distribution_buc
     error_message = "A GovCloud custom bucket is stocked from the distribution bucket."
   }
   assert {
-    condition     = null_resource.s3_bucket_copy[0].triggers.artifact == "coralogix-aws-shipper-arm64-1.5.2.zip"
+    condition     = null_resource.s3_bucket_copy[0].triggers.artifact == "coralogix-aws-shipper-arm64-1.6.1.zip"
     error_message = "Unpinned GovCloud stages the default release's versioned key."
   }
   assert {
