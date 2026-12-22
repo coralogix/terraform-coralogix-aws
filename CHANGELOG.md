@@ -1,5 +1,11 @@
 # Changelog
 
+## v5.0.1
+
+#### **coralogix-aws-shipper**
+### 🧰 Bug fixes 🧰
+- Default GovCloud shipper: 1.6.1, the release `template-govcloud.yaml` deploys. GovCloud deployments with no explicit `source_code_version` update the Lambda on the next apply; explicit versions and commercial regions are kept.
+
 ## v5.0.0
 
 #### **cloudwatch-metrics-iam-role**

@@ -268,7 +268,7 @@ When `govcloud_deployment = true`, the module sets both `ENABLE_AWS_FIPS=true` a
 
 From shipper **1.4.23** the GovCloud artifact is a separate build. It pins the NIST-validated AWS-LC FIPS **v3** module (certificates #5314 and #5298), where the commercial build uses **v4**, which is submitted to NIST but not yet validated. The two are not interchangeable: deploying the commercial zip into GovCloud puts an unvalidated cryptographic module into a FedRAMP workload. The module handles this for you — it reads the artifact from the Coralogix bucket in the partition you are deploying to, including when `custom_s3_bucket` is set.
 
-In GovCloud the Lambda loads from the Coralogix distribution bucket `coralogix-public-artifacts-<region>`, which holds every release from **1.4.23** on under versioned keys only. Leave `source_code_version` empty to deploy **1.5.2**, the release `template-govcloud.yaml` deploys, or pin 1.4.23 or later; an older pin fails at plan. Commercial regions are unchanged.
+In GovCloud the Lambda loads from the Coralogix distribution bucket `coralogix-public-artifacts-<region>`, which holds every release from **1.4.23** on under versioned keys only. Leave `source_code_version` empty to deploy the release that `template-govcloud.yaml` deploys, or pin 1.4.23 or later; an older pin fails at plan. Commercial regions are unchanged.
 
 If you need to disable FIPS in a GovCloud deployment, set the corresponding variable explicitly:
 
