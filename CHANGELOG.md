@@ -1,11 +1,5 @@
 # Changelog
 
-## v5.0.1
-
-#### **coralogix-aws-shipper**
-### 🧰 Bug fixes 🧰
-- GovCloud: an empty `source_code_version` now deploys shipper 1.6.1, the release `template-govcloud.yaml` deploys. It was still 1.5.2, behind 1.5.4, 1.6.0 and 1.6.1. Unpinned GovCloud deployments update the Lambda on the next apply; pinned versions and commercial regions do not change.
-
 ## v5.0.0
 
 #### **cloudwatch-metrics-iam-role**
