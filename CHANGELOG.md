@@ -1,5 +1,11 @@
 # Changelog
 
+## v5.0.2
+
+#### **lambda-secretLayer**
+### 🧰 Bug fixes 🧰
+- Add `nodejs22.x` to the layer's compatible runtimes. The earlier runtimes are unchanged. The next apply publishes a new layer version; point your functions at the new `lambda_layer_version_arn`.
+
 ## v5.0.1
 
 #### **coralogix-aws-shipper**
